@@ -2,7 +2,7 @@
 
 ## 概述
 
-本目录包含 TradingAgents 数据库的初始化脚本，用于全新部署时快速搭建数据库环境。
+本目录包含 TradingAgents-A 数据库的初始化脚本，用于全新部署时快速搭建数据库环境。
 
 ## 文件说明
 
@@ -94,7 +94,7 @@ mongosh mongodb://localhost:27017/tradingagents --file mongo-init.js
 
 ```
 ========================================
-✅ TradingAgents数据库初始化完成！
+✅ TradingAgents-A数据库初始化完成！
 ========================================
 数据库: tradingagents
 用户: tradingagents / tradingagents123

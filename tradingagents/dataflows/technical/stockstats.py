@@ -3,11 +3,11 @@ import yfinance as yf
 from stockstats import wrap
 from typing import Annotated
 import os
-from tradingagents.config.config_manager import config_manager
+from tradingagents.utils.config_sync import get_system_settings_sync
 
 def get_config():
     """兼容性包装函数"""
-    return config_manager.load_settings()
+    return get_system_settings_sync()
 
 
 class StockstatsUtils:

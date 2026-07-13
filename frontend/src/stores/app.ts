@@ -97,7 +97,7 @@ export const useAppStore = defineStore('app', {
     
     // 当前页面标题
     currentPageTitle(): string {
-      return this.currentRoute?.meta?.title as string || 'TradingAgents'
+      return this.currentRoute?.meta?.title as string || 'TradingAgents-A'
     },
     
     // 应用信息

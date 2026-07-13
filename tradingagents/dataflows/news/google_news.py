@@ -13,7 +13,7 @@ from tenacity import (
     retry_if_result,
 )
 
-from tradingagents.config.runtime_settings import get_float
+from tradingagents.utils.config_sync import get_float
 # 导入日志模块
 from tradingagents.utils.logging_manager import get_logger
 logger = get_logger('agents')

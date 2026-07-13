@@ -9,8 +9,7 @@ import functools
 from typing import Any, Dict, Optional, Callable
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from tradingagents.config.runtime_settings import get_timezone_name
-
+from tradingagents.utils.config_sync import get_timezone_name
 
 from tradingagents.utils.logging_init import get_logger
 

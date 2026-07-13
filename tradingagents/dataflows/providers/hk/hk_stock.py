@@ -10,11 +10,10 @@ import time
 from typing import Optional, Dict, Any
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from tradingagents.config.runtime_settings import get_timezone_name
+from tradingagents.utils.config_sync import get_timezone_name, get_float, get_int
 
 import os
 
-from tradingagents.config.runtime_settings import get_float, get_int
 # 导入日志模块
 from tradingagents.utils.logging_manager import get_logger
 logger = get_logger('agents')

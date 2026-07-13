@@ -10,7 +10,7 @@ import pickle
 import hashlib
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from tradingagents.config.runtime_settings import get_timezone_name
+from tradingagents.utils.config_sync import get_timezone_name
 
 from typing import Optional, Dict, Any, List, Union
 import pandas as pd

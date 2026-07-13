@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Union
 import pandas as pd
 
-from tradingagents.config.database_manager import get_database_manager
+# database_manager已废弃，直接使用数据库连接
 
 class AdaptiveCacheSystem:
     """自适应缓存系统"""
@@ -22,8 +22,9 @@ class AdaptiveCacheSystem:
     def __init__(self, cache_dir: str = None):
         self.logger = logging.getLogger(__name__)
 
-        # 获取数据库管理器
-        self.db_manager = get_database_manager()
+        # 检查MongoDB和Redis可用性
+        self.mongodb_available = self._check_mongodb_available()
+        self.redis_available = self._check_redis_available()
 
         # 设置缓存目录
         if cache_dir is None:
@@ -32,15 +33,55 @@ class AdaptiveCacheSystem:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         
-        # 获取配置
-        self.config = self.db_manager.get_config()
-        self.cache_config = self.config["cache"]
+        # 获取配置（从系统设置）
+        try:
+            from tradingagents.utils.config_sync import get_system_settings_sync
+            system_settings = get_system_settings_sync()
+            # 使用默认配置
+            self.cache_config = {
+                "primary_backend": "mongodb" if self.mongodb_available else "file",
+                "fallback_enabled": True,
+                "ttl_settings": {
+                    "china_stock_data": system_settings.get("cache_ttl", 3600),
+                    "us_stock_data": system_settings.get("cache_ttl", 7200),
+                    "china_news": 14400,
+                    "us_news": 21600,
+                }
+            }
+        except Exception as e:
+            self.logger.warning(f"无法获取系统配置，使用默认值: {e}")
+            self.cache_config = {
+                "primary_backend": "file",
+                "fallback_enabled": True,
+                "ttl_settings": {
+                    "china_stock_data": 3600,
+                    "us_stock_data": 7200,
+                }
+            }
         
         # 初始化缓存后端
         self.primary_backend = self.cache_config["primary_backend"]
         self.fallback_enabled = self.cache_config["fallback_enabled"]
         
         self.logger.info(f"自适应缓存系统初始化 - 主要后端: {self.primary_backend}")
+    
+    def _check_mongodb_available(self) -> bool:
+        """检查MongoDB是否可用"""
+        try:
+            from app.core.database import get_mongo_db_sync
+            db = get_mongo_db_sync()
+            return db is not None
+        except:
+            return False
+    
+    def _check_redis_available(self) -> bool:
+        """检查Redis是否可用"""
+        try:
+            from app.core.redis_client import get_redis_client
+            client = get_redis_client()
+            return client is not None
+        except:
+            return False
     
     def _get_cache_key(self, symbol: str, start_date: str = "", end_date: str = "", 
                       data_source: str = "default", data_type: str = "stock_data") -> str:
@@ -109,11 +150,15 @@ class AdaptiveCacheSystem:
     
     def _save_to_redis(self, cache_key: str, data: Any, metadata: Dict, ttl_seconds: int) -> bool:
         """保存到Redis缓存"""
-        redis_client = self.db_manager.get_redis_client()
-        if not redis_client:
+        if not self.redis_available:
             return False
         
         try:
+            from app.core.redis_client import get_redis_client
+            redis_client = get_redis_client()
+            if not redis_client:
+                return False
+            
             cache_data = {
                 'data': data,
                 'metadata': metadata,
@@ -133,11 +178,15 @@ class AdaptiveCacheSystem:
     
     def _load_from_redis(self, cache_key: str) -> Optional[Dict]:
         """从Redis缓存加载"""
-        redis_client = self.db_manager.get_redis_client()
-        if not redis_client:
+        if not self.redis_available:
             return None
         
         try:
+            from app.core.redis_client import get_redis_client
+            redis_client = get_redis_client()
+            if not redis_client:
+                return None
+            
             serialized_data = redis_client.get(cache_key)
             if not serialized_data:
                 return None
@@ -157,11 +206,15 @@ class AdaptiveCacheSystem:
     
     def _save_to_mongodb(self, cache_key: str, data: Any, metadata: Dict, ttl_seconds: int) -> bool:
         """保存到MongoDB缓存"""
-        mongodb_client = self.db_manager.get_mongodb_client()
-        if not mongodb_client:
+        if not self.mongodb_available:
             return False
         
         try:
+            from app.core.database import get_mongo_db_sync
+            mongodb_client = get_mongo_db_sync()
+            if not mongodb_client:
+                return False
+            
             db = mongodb_client.tradingagents
             collection = db.cache
             
@@ -194,11 +247,15 @@ class AdaptiveCacheSystem:
     
     def _load_from_mongodb(self, cache_key: str) -> Optional[Dict]:
         """从MongoDB缓存加载"""
-        mongodb_client = self.db_manager.get_mongodb_client()
-        if not mongodb_client:
+        if not self.mongodb_available:
             return None
         
         try:
+            from app.core.database import get_mongo_db_sync
+            mongodb_client = get_mongo_db_sync()
+            if not mongodb_client:
+                return None
+            
             db = mongodb_client.tradingagents
             collection = db.cache
             
@@ -331,9 +388,9 @@ class AdaptiveCacheSystem:
         backend_info = {
             'primary_backend': self.primary_backend,
             'fallback_enabled': self.fallback_enabled,
-            'database_available': self.db_manager.is_database_available(),
-            'mongodb_available': self.db_manager.is_mongodb_available(),
-            'redis_available': self.db_manager.is_redis_available(),
+            'database_available': self.mongodb_available or self.redis_available,
+            'mongodb_available': self.mongodb_available,
+            'redis_available': self.redis_available,
             'file_cache_directory': str(self.cache_dir),
             'file_cache_count': len(list(self.cache_dir.glob("*.pkl"))),
         }
@@ -341,46 +398,50 @@ class AdaptiveCacheSystem:
         total_size_bytes = 0
 
         # MongoDB统计
-        mongodb_client = self.db_manager.get_mongodb_client()
-        if mongodb_client:
+        if self.mongodb_available:
             try:
-                db = mongodb_client.tradingagents
+                from app.core.database import get_mongo_db_sync
+                mongodb_client = get_mongo_db_sync()
+                if mongodb_client:
+                    db = mongodb_client.tradingagents
 
-                # 统计各个集合
-                for collection_name in ["stock_data", "news_data", "fundamentals_data"]:
-                    if collection_name in db.list_collection_names():
-                        collection = db[collection_name]
-                        count = collection.count_documents({})
+                    # 统计各个集合
+                    for collection_name in ["stock_data", "news_data", "fundamentals_data"]:
+                        if collection_name in db.list_collection_names():
+                            collection = db[collection_name]
+                            count = collection.count_documents({})
 
-                        # 获取集合大小
-                        try:
-                            coll_stats = db.command("collStats", collection_name)
-                            size = coll_stats.get("size", 0)
-                            total_size_bytes += size
-                        except:
-                            pass
+                            # 获取集合大小
+                            try:
+                                coll_stats = db.command("collStats", collection_name)
+                                size = coll_stats.get("size", 0)
+                                total_size_bytes += size
+                            except:
+                                pass
 
-                        stats['total_files'] += count
+                            stats['total_files'] += count
 
-                        # 按类型分类
-                        if collection_name == "stock_data":
-                            stats['stock_data_count'] += count
-                        elif collection_name == "news_data":
-                            stats['news_count'] += count
-                        elif collection_name == "fundamentals_data":
-                            stats['fundamentals_count'] += count
+                            # 按类型分类
+                            if collection_name == "stock_data":
+                                stats['stock_data_count'] += count
+                            elif collection_name == "news_data":
+                                stats['news_count'] += count
+                            elif collection_name == "fundamentals_data":
+                                stats['fundamentals_count'] += count
 
-                backend_info['mongodb_cache_count'] = stats['total_files']
+                    backend_info['mongodb_cache_count'] = stats['total_files']
             except:
                 backend_info['mongodb_status'] = 'Error'
 
         # Redis统计
-        redis_client = self.db_manager.get_redis_client()
-        if redis_client:
+        if self.redis_available:
             try:
-                redis_info = redis_client.info()
-                backend_info['redis_memory_used'] = redis_info.get('used_memory_human', 'N/A')
-                backend_info['redis_keys'] = redis_client.dbsize()
+                from app.core.redis_client import get_redis_client
+                redis_client = get_redis_client()
+                if redis_client:
+                    redis_info = redis_client.info()
+                    backend_info['redis_memory_used'] = redis_info.get('used_memory_human', 'N/A')
+                    backend_info['redis_keys'] = redis_client.dbsize()
             except:
                 backend_info['redis_status'] = 'Error'
 

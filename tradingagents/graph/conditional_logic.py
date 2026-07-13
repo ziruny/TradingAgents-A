@@ -1,4 +1,4 @@
-# TradingAgents/graph/conditional_logic.py
+# TradingAgents-A/graph/conditional_logic.py
 
 from tradingagents.agents.utils.agent_states import AgentState
 

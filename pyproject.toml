@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tradingagents"
+name = "tradingagents-a"
 version = "1.0.0-preview"
-description = "Add your description here"
+description = "Multi-agent LLM financial trading analysis framework with advanced subscription and RBAC system"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -93,7 +93,7 @@ dependencies = [
 qianfan = ["qianfan>=0.4.12"]
 
 [project.scripts]
-tradingagents = "main:main"
+tradingagents-a = "main:main"
 
 [tool.setuptools.packages.find]
 include = ["tradingagents*"]

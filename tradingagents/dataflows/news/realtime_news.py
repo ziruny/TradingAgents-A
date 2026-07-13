@@ -15,7 +15,7 @@ import os
 from dataclasses import dataclass
 
 # 导入日志模块
-from tradingagents.config.runtime_settings import get_timezone_name
+from tradingagents.utils.config_sync import get_timezone_name
 
 from tradingagents.utils.logging_manager import get_logger
 logger = get_logger('agents')

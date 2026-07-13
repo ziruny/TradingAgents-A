@@ -12,7 +12,7 @@
       <!-- Logo 区域 -->
       <div class="app-navbar__logo" @click="goHome">
         <img src="/logo.svg" alt="Logo" class="app-navbar__logo-image" />
-        <span class="app-navbar__logo-text">TradingAgents</span>
+        <span class="app-navbar__logo-text">TradingAgents-A</span>
       </div>
 
       <!-- 桌面端导航菜单 -->

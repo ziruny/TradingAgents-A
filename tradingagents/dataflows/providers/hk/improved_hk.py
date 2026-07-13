@@ -11,7 +11,7 @@ import pandas as pd
 from typing import Dict, Any, Optional
 from datetime import datetime, timedelta
 
-from tradingagents.config.runtime_settings import get_int
+from tradingagents.utils.config_sync import get_int
 # 导入统一日志系统
 from tradingagents.utils.logging_init import get_logger
 logger = get_logger("default")

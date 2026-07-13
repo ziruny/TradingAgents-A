@@ -115,17 +115,17 @@ def get_api_key() -> str:
     else:
         logger.debug("⚠️ [步骤2] .env 中未找到 API Key")
 
-    # 3. 从配置文件获取
-    logger.debug("🔍 [步骤3] 读取配置文件中的 API Key...")
+    # 3. 从数据库配置获取
+    logger.debug("🔍 [步骤3] 读取数据库配置中的 API Key...")
     try:
-        from tradingagents.config.config_manager import ConfigManager
-        config_manager = ConfigManager()
-        api_key = config_manager.get("ALPHA_VANTAGE_API_KEY")
-        if api_key:
-            logger.debug(f"✅ [步骤3] 配置文件中找到 API Key (长度: {len(api_key)})")
+        from tradingagents.utils.config_sync import get_data_source_config_sync
+        config = get_data_source_config_sync('alpha_vantage')
+        if config and config.get('api_key'):
+            api_key = config['api_key']
+            logger.debug(f"✅ [步骤3] 数据库配置中找到 API Key (长度: {len(api_key)})")
             return api_key
     except Exception as e:
-        logger.debug(f"⚠️ [步骤3] 无法从配置文件获取 Alpha Vantage API Key: {e}")
+        logger.debug(f"⚠️ [步骤3] 无法从数据库获取 Alpha Vantage API Key: {e}")
 
     # 所有方式都失败
     raise ValueError(

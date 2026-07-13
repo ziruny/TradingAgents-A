@@ -21,9 +21,9 @@ logger = logging.getLogger(__name__)
 
 def _get_sync_db(db_client=None):
     if db_client is None:
-        from tradingagents.config.database_manager import get_database_manager
-
-        db_manager = get_database_manager()
+        from app.core.database import get_mongo_db_sync
+        return get_mongo_db_sync()
+    return db_client
         if not db_manager.is_mongodb_available():
             return None
         db_client = db_manager.get_mongodb_client()

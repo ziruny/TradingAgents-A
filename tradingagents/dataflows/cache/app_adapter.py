@@ -18,9 +18,10 @@ import logging
 _logger = logging.getLogger('dataflows')
 
 try:
-    from tradingagents.config.database_manager import get_mongodb_client
+    from app.core.database import get_mongo_db_sync
+    _get_mongodb_client = get_mongo_db_sync
 except Exception:  # pragma: no cover - 弱依赖
-    get_mongodb_client = None  # type: ignore
+    _get_mongodb_client = None  # type: ignore
 
 
 BASICS_COLLECTION = "stock_basic_info"
@@ -38,9 +39,9 @@ def get_basics_from_cache(stock_code: Optional[str] = None) -> Optional[Dict[str
         # 数据库名取自 DatabaseManager 内部配置
         db_name = None
         try:
-            # 访问 DatabaseManager 暴露的配置
-            from tradingagents.config.database_manager import get_database_manager  # type: ignore
-            db_name = get_database_manager().mongodb_config.get("database", "tradingagents")
+            # 从环境变量获取数据库名
+            import os
+            db_name = os.getenv("MONGODB_DATABASE", "tradingagents")
         except Exception:
             db_name = "tradingagents"
         db = client[db_name]
@@ -79,9 +80,9 @@ def get_market_quote_dataframe(symbol: str) -> Optional[pd.DataFrame]:
     if not client:
         return None
     try:
-        # 获取数据库
-        from tradingagents.config.database_manager import get_database_manager  # type: ignore
-        db_name = get_database_manager().mongodb_config.get("database", "tradingagents")
+        # 从环境变量获取数据库名
+        import os
+        db_name = os.getenv("MONGODB_DATABASE", "tradingagents")
         db = client[db_name]
         coll = db[QUOTES_COLLECTION]
         code6 = str(symbol).zfill(6)

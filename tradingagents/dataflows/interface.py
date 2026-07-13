@@ -202,18 +202,20 @@ except ImportError as e:
     logger.warning(f"⚠️ yfinance库不可用: {e}")
     yf = None
     YF_AVAILABLE = False
-from tradingagents.config.config_manager import config_manager
+from tradingagents.utils.config_sync import get_data_dir_sync, get_system_settings_sync
 
 # 获取数据目录
-DATA_DIR = config_manager.get_data_dir()
+DATA_DIR = get_data_dir_sync()
 
 def get_config():
     """获取配置（兼容性包装）"""
-    return config_manager.load_settings()
+    return get_system_settings_sync()
 
 def set_config(config):
     """设置配置（兼容性包装）"""
-    config_manager.save_settings(config)
+    # 注意：新系统中配置只能通过Web界面或数据库修改
+    logger.warning("⚠️ set_config已废弃，请通过Web界面修改配置")
+
 
 
 def get_finnhub_news(

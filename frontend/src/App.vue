@@ -156,7 +156,7 @@ const handleWizardComplete = async (data: any) => {
     localStorage.setItem('config_wizard_completed', 'true')
 
     ElMessage.success({
-      message: '配置完成！欢迎使用 TradingAgents',
+      message: '配置完成！欢迎使用 TradingAgents-A',
       duration: 3000
     })
   } catch (error) {

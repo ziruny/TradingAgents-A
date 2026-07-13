@@ -29,7 +29,7 @@ except ImportError:
     def get_config():
         return {}
 
-from tradingagents.config.runtime_settings import get_float, get_timezone_name
+from tradingagents.utils.config_sync import get_float, get_timezone_name
 # 导入日志模块
 from tradingagents.utils.logging_manager import get_logger
 logger = get_logger('agents')

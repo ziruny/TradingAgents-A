@@ -1,5 +1,5 @@
 
-# TradingAgents
+# TradingAgents-A
 
 基于多智能体 LLM 的金融交易分析框架
 
@@ -77,7 +77,6 @@
 - **研究辩论**: 可配置多轮研究辩论，深化分析结论
 - **风险评估**: 可配置风险辩论轮次，完善风险管理
 
-详细说明见 [docs/refactors/2026-05-13-multi-agent-analysis/README.md](docs/refactors/2026-05-13-multi-agent-analysis/README.md)
 
 ### 局限性说明
 
@@ -91,6 +90,33 @@
 
 使用本系统时，请务必保持独立思考，将其作为辅助工具而非决策依据。
 
+
+### 订阅管理
+
+![](./assets/订阅管理.png)
+
+系统内置简单的订阅管理功能：
+
+- **订阅计划配置**: 
+  - 创建多种订阅套餐
+  - 自定义功能权限、API调用限制、分析深度等
+  - 设置订阅有效期和自动续费策略
+
+### 权限管理
+
+完整的基于角色的访问控制系统，确保数据安全和操作规范：
+
+- **角色管理**
+  
+- **菜单权限**:
+  - 动态菜单渲染
+  - 路由守卫
+  - 按钮级权限控制
+  
+- **数据隔离**:
+  - 多租户数据隔离
+  - 部门/组织级别的数据访问控制
+
 ### 技术栈
 
 - **后端**: FastAPI + Python 3.10+
@@ -98,11 +124,12 @@
 - **数据库**: MongoDB + Redis
 - **AI 框架**: LangGraph + LangChain
 - **数据源**: Tushare、AKShare、Baostock、FinnHub
+- **认证授权**: JWT + RBAC
 
 ## 项目结构
 
 ```
-TradingAgents/
+TradingAgents-A/
 ├── app/                    # 后端 API (FastAPI)
 │   ├── routers/           # API 路由
 │   ├── services/          # 业务服务
@@ -161,7 +188,7 @@ npm install -g pnpm
 1. **克隆代码**
    ```bash
    git clone <your-repo-url>
-   cd TradingAgents
+   cd TradingAgents-A
    ```
 
 2. **配置环境变量**
@@ -231,74 +258,19 @@ npm install -g pnpm
    - 后端 API: http://localhost:8000
    - API 文档: http://localhost:8000/docs (仅开发环境)
    
-   默认测试账号: `admin` / `admin123`
+   **默认账号（不同角色）**：
+   - 超级管理员: `admin` / `admin123`
+   - 普通用户: 需要在管理后台创建或注册
+   
+   **首次登录建议**：
+   1. 使用admin账号登录
+   2. 在 **用户管理** 中创建新用户并分配角色
+   3. 在 **订阅管理** 中为用户分配订阅计划
+   4. 在 **角色管理** 中查看和配置权限体系
 
 ### Docker 部署
 
-详见下方「生产部署（Docker Compose）」章节。
-
-## 文档
-
-- [脚本说明](scripts/README.md) - 数据库初始化脚本说明
-- [配置指南](docs/configuration_guide.md) - 环境变量配置说明
-
-## 维护脚本
-
-项目提供了数据库初始化脚本，位于 `scripts/` 目录：
-
-- `mongo-init.js` - MongoDB 数据库初始化脚本（包含集合创建、索引、默认数据）
-- `README.md` - 脚本使用说明
-
-详见 [scripts/README.md](scripts/README.md)
-
-### MongoDB 初始化
-
-初始化脚本会自动创建：
-- 13 个 LLM 提供商配置（OpenAI、Anthropic、Google、DeepSeek等）
-- 5 个市场分类配置（A股、美股、港股、加密货币、期货）
-- 9 个数据源分组配置
-- 2 个订阅计划（试用、管理员）
-- 4 个 RBAC 角色和 23 个权限
-- 18 个系统菜单
-- 默认管理员账号（admin/admin123）
-- 50+ 个集合和 100+ 个索引
-
-使用方法：
-```bash
-# 方式1: 使用 mongosh
-mongosh mongodb://admin:password@host:27017/tradingagents --authenticationDatabase admin < scripts/mongo-init.js
-
-# 方式2: 使用 Docker（推荐）
-# docker-compose.yml 会自动执行 /docker-entrypoint-initdb.d/ 中的脚本
-```
-
-## 变更日志
-
-详见 [CHANGELOG.md](docs/project/CHANGELOG.md)
-
-## 📄 许可证
-
-本项目采用混合许可证。核心库（`tradingagents/`、`scripts/`、`tests/`）为 Apache 2.0 许可证；应用层（`app/`、`frontend/`）为私有许可证。详见 [LICENSE](LICENSE) 和 [LICENSING.md](LICENSING.md) 文件。
-
----
-
-## 致谢
-
-本项目基于以下开源项目进行改造和增强:
-
-- **[TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents)** - 原始多智能体 LLM 金融交易框架
-
-- **[hsliuping/TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN)** - 中文市场增强版本
-
-- **[sansan0/TrendRadar](https://github.com/sansan0/TrendRadar)** - 多平台新闻聚合工具
-
-感谢原作者们的开源贡献！
-
-# 生产部署（Docker Compose）
-
-本文档描述在 Linux 服务器上使用 Docker Compose 部署本项目的推荐步骤（前端 + 后端 + MongoDB + Redis）。
-
-## 1. 前置要求
+#### 1. 前置要求
 
 - Docker
 - Docker Compose（`docker compose`）
@@ -308,35 +280,25 @@ mongosh mongodb://admin:password@host:27017/tradingagents --authenticationDataba
   - `8081`：前端（本仓库 compose 默认映射到宿主机 8081）
   - `27017/6379`：MongoDB/Redis（生产环境一般不建议对公网暴露）
 
-## 2. 代码准备
+#### 2. 代码准备
 
 在服务器上克隆代码并进入项目目录：
 
 ```bash
 git clone <your-repo-url>
-cd TradingAgents
+cd TradingAgents-A
 ```
 
-## 3. 环境变量（.env 与 .env.docker）
+#### 3. 环境变量配置
 
 本项目建议将环境变量分为两份：
 
-- **`.env`**：通用配置（API Key、JWT/CSRF、业务开关等）。本地开发可使用 `localhost`。
-- **`.env.docker`**：Docker 环境覆盖项（关键是数据库/缓存的 host 需要使用 compose service name：`mongodb`/`redis`）。
+- **`.env`**：通用配置（API Key、JWT/CSRF、业务开关等）
+- **`.env.docker`**：Docker 环境覆盖项（数据库/缓存的 host 使用 compose service name：`mongodb`/`redis`）
 
-当前 `docker-compose.yml` 的 `backend` 已配置为同时加载：
+`docker-compose.yml` 的 `backend` 会同时加载两个文件，**后加载的 `.env.docker` 会覆盖 `.env` 同名变量**。
 
-```yaml
-env_file:
-  - .env
-  - .env.docker
-```
-
-并且 **后加载的 `.env.docker` 会覆盖 `.env` 同名变量**。
-
-### 3.1 必需检查项（Docker 环境）
-
-请确认 `.env.docker` 至少包含（示例）：
+**必需检查项**（`.env.docker`）：
 
 ```env
 MONGODB_HOST=mongodb
@@ -352,67 +314,39 @@ REDIS_PASSWORD=tradingagents123
 REDIS_DB=0
 ```
 
-> 注意：如果密码包含特殊字符（如 `@`），项目后端已对用户名/密码做 URL 编码处理以避免 MongoDB URI 解析错误。
+> **注意**：如果密码包含特殊字符（如 `@`），项目后端已对用户名/密码做 URL 编码处理。
 
-## 4. 构建与启动
-
-### 4.1 构建镜像
+#### 4. 构建与启动
 
 ```bash
+# 构建镜像
 docker compose build
-```
 
-### 4.2 启动基础服务（MongoDB/Redis）
-
-```bash
+# 启动基础服务（MongoDB/Redis）
 docker compose up -d mongodb redis
-```
 
-### 4.3（可选）恢复 MongoDB 备份
-
-```bash
-# docker 备份
-docker exec <Mongo容器名> mongodump --uri='mongodb://<账号>:<密码>@127.0.0.1:27017/tradingagents?authSource=admin' --db tradingagents --archive | gzip > /mongo_bak/tradingagents.gz
-
-# docker 还原
-gunzip -c /mongo_bak/tradingagents.gz | docker exec -i <Mongo容器名> mongorestore --uri='mongodb://<账号>:<密码>@127.0.0.1:27017/tradingagents?authSource=admin' --archive
-```
-
-如果你从本地导出过备份（支持目录 dump 或 `--archive --gzip` 生成的 `.gz`），可以使用一键脚本：
-
-```bash
+# （可选）恢复 MongoDB 备份
+# 一键脚本：
 ./scripts/deploy_with_restore.sh --dump-dir /path/to/dump
-# 或者：
+# 或：
 ./scripts/deploy_with_restore.sh --dump-file /path/to/backup.gz
-```
 
-脚本会先启动 MongoDB/Redis，等待数据库可用后执行恢复，然后启动后端/前端。
-
-> 可选管理界面：脚本支持 `--with-tools`（如果 compose 中存在 `redis-commander`、`mongo-express` 服务则启动）。
-
-### 4.4 启动后端与前端
-
-```bash
-# 重构
-docker compose build --no-cache backend frontend
-docker compose up -d --force-recreate backend frontend
-
-# 启动
+# 启动后端与前端
 docker compose up -d backend frontend
+
+# 查看日志
+docker compose logs -f backend frontend
 ```
 
 访问：
-
 - 前端：`http://<server-ip>:8081`
 - 后端健康检查：`http://<server-ip>:8000/api/health`
 
-## 5. 域名入口 Nginx（解决 /api 405）
+#### 5. 域名入口 Nginx配置
 
-如果你使用域名访问（`https://your-domain`），**必须将 `/api/` 转发到后端**。
+如果使用域名访问，**必须将 `/api/` 转发到后端**，避免前端静态站点处理API请求导致 **405错误**。
 
-一个常见错误是把所有流量都反代到前端（例如 `proxy_pass http://127.0.0.1:8081;`），导致 `POST /api/auth/login` 由前端静态站点处理，从而返回 **405**。
-
-推荐在域名入口 Nginx 增加：
+推荐Nginx配置：
 
 ```nginx
 location ^~ /api/ {
@@ -431,3 +365,69 @@ location ^~ / {
   proxy_pass http://127.0.0.1:8081;
 }
 ```
+
+## 维护脚本
+
+项目提供了数据库初始化脚本，位于 `scripts/` 目录：
+
+- `mongo-init.js` - MongoDB 数据库初始化脚本（包含集合创建、索引、默认数据）
+- `README.md` - 脚本使用说明
+
+详见 [scripts/README.md](scripts/README.md)
+
+### MongoDB 初始化
+
+初始化脚本会自动创建：
+
+**系统配置**：
+- 13 个 LLM 提供商配置（OpenAI、Anthropic、Google、DeepSeek等）
+- 5 个市场分类配置（A股、美股、港股、加密货币、期货）
+- 9 个数据源分组配置
+
+**权限系统**：
+- 2 个订阅计划（试用版、管理员）
+  - 试用版：7天有效期，每日10次分析限制
+  - 管理员：无限制访问所有功能
+- 4 个 RBAC 角色（超级管理员、管理员、分析师、普通用户）
+- 23 个细分权限（用户管理、分析管理、配置管理、订阅管理等）
+- 18 个系统菜单（动态菜单渲染）
+
+**用户数据**：
+- 默认管理员账号（admin/admin123）
+- 完整的用户-角色-权限关联
+
+**数据结构**：
+- 50+ 个集合（用户、角色、权限、订阅、日志等）
+- 100+ 个索引（性能优化）
+
+使用方法：
+```bash
+# 方式1: 使用 mongosh
+mongosh mongodb://admin:password@host:27017/tradingagents --authenticationDatabase admin < scripts/mongo-init.js
+
+# 方式2: 使用 Docker（推荐）
+# docker-compose.yml 会自动执行 /docker-entrypoint-initdb.d/ 中的脚本
+```
+
+## 致谢
+
+本项目基于 [TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) 深度改造和重构，感谢以下开源项目的贡献：
+
+- [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) - 原始多智能体框架
+- [hsliuping/TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) - 中文市场增强版
+- [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar) - 新闻聚合工具
+
+## 赞赏支持
+
+如果这个项目对你有帮助，欢迎请我喝杯咖啡 ~ ☕
+
+<div align="center">
+  <img src="./assets/赞赏码.png" alt="微信赞赏码" width="300"/>
+  <p><i>微信扫码赞赏</i></p>
+</div>
+
+**其他支持方式：**
+- ⭐ 给项目点个 Star
+- 🐛 提交 Bug 报告和功能建议
+- ⭐ 有其它问题可以邮件：28770943@qq.com
+

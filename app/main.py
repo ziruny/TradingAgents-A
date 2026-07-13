@@ -1,17 +1,26 @@
 """
-TradingAgents FastAPI Backend
+TradingAgents-A FastAPI Backend
 主应用程序入口
 
-Copyright (c) 2025 hsliuping. All rights reserved.
-版权所有 (c) 2025 hsliuping。保留所有权利。
+Copyright (c) 2025 TradingAgents-A Contributors
+Copyright (c) 2024 hsliuping (TradingAgents-CN)
 
-This software is proprietary and confidential. Unauthorized copying, distribution,
-or use of this software, via any medium, is strictly prohibited.
-本软件为专有和机密软件。严禁通过任何媒介未经授权复制、分发或使用本软件。
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
 
-For commercial licensing, please contact: hsliup@163.com
-商业许可咨询，请联系：hsliup@163.com
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 """
+
+# ⚠️ 必须在所有导入之前加载环境变量
+from dotenv import load_dotenv
+load_dotenv()
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -71,7 +80,7 @@ async def _print_config_summary(logger):
     """显示配置摘要"""
     try:
         logger.info("=" * 70)
-        logger.info("📋 TradingAgents Configuration Summary")
+        logger.info("📋 TradingAgents-A Configuration Summary")
         logger.info("=" * 70)
 
         # .env 文件路径信息
@@ -241,7 +250,7 @@ async def lifespan(app: FastAPI):
     # 显示配置摘要
     await _print_config_summary(logger)
 
-    logger.info("TradingAgents FastAPI backend started")
+    logger.info("TradingAgents-A FastAPI backend started")
 
     # 🔥 确保历史数据服务索引存在（包括优化索引）
     try:
@@ -646,12 +655,12 @@ async def lifespan(app: FastAPI):
             logger.warning(f"UserService cleanup error: {e}")
 
         await close_db()
-        logger.info("TradingAgents FastAPI backend stopped")
+        logger.info("TradingAgents-A FastAPI backend stopped")
 
 
 # 创建FastAPI应用
 app = FastAPI(
-    title="TradingAgents API",
+    title="TradingAgents-A API",
     description="交易分析与批量队列系统 API",
     version=get_version(),
     docs_url="/docs" if settings.DEBUG else None,
@@ -743,7 +752,7 @@ async def root():
     """根路径，返回API信息"""
     print("🏠 根路径被访问")
     return {
-        "name": "TradingAgents API",
+        "name": "TradingAgents-A API",
         "version": get_version(),
         "status": "running",
         "docs_url": "/docs" if settings.DEBUG else None

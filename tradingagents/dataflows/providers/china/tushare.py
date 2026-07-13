@@ -9,7 +9,7 @@ import asyncio
 import logging
 
 from ..base_provider import BaseStockDataProvider
-from tradingagents.config.providers_config import get_provider_config
+from tradingagents.utils.config_sync import get_data_source_config_sync
 
 # 尝试导入tushare
 try:
@@ -31,7 +31,11 @@ class TushareProvider(BaseStockDataProvider):
     def __init__(self):
         super().__init__("Tushare")
         self.api = None
-        self.config = get_provider_config("tushare")
+        # 从新配置系统获取数据源配置
+        config = get_data_source_config_sync("tushare") or {}
+        self.config = {
+            'token': config.get('api_key', '')  # 将 api_key 映射为 token
+        }
         self.token_source = None  # 记录 Token 来源: 'database' 或 'env'
 
         if not TUSHARE_AVAILABLE:

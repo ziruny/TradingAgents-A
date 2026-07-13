@@ -151,7 +151,7 @@ const avatarBgColor = computed(() => {
     hash = username.charCodeAt(i) + ((hash << 5) - hash)
   }
   
-  // TradingAgents-CN 用户头像配色
+  // TradingAgents-A 用户头像配色
   const colors = [
     '#1E3A5F', // 品牌深海军蓝
     '#22C55E', // 金融绿

@@ -18,7 +18,7 @@
       <div class="mobile-drawer__header">
         <div class="mobile-drawer__logo">
           <img src="/logo.svg" alt="Logo" class="mobile-drawer__logo-image" />
-          <span class="mobile-drawer__logo-text">TradingAgents</span>
+          <span class="mobile-drawer__logo-text">TradingAgents-A</span>
         </div>
         <button class="mobile-drawer__close" @click="handleClose">
           <el-icon><Close /></el-icon>

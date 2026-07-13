@@ -13,7 +13,7 @@ from tradingagents.utils.logging_manager import get_logger
 logger = get_logger('agents')
 
 # 导入配置
-from tradingagents.config.runtime_settings import use_app_cache_enabled
+from tradingagents.utils.config_sync import use_app_cache_enabled
 
 class MongoDBCacheAdapter:
     """MongoDB 缓存适配器（从 app 的 MongoDB 读取同步数据）"""
@@ -32,8 +32,8 @@ class MongoDBCacheAdapter:
     def _init_mongodb_connection(self):
         """初始化MongoDB连接"""
         try:
-            from tradingagents.config.database_manager import get_mongodb_client
-            self.mongodb_client = get_mongodb_client()
+            from tradingagents.utils.config_sync import get_mongodb_db_sync
+            self.mongodb_client = get_mongodb_db_sync()
             if self.mongodb_client:
                 self.db = self.mongodb_client.get_database('tradingagents')
                 logger.debug("✅ MongoDB连接初始化成功")

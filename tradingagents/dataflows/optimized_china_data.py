@@ -14,10 +14,10 @@ from zoneinfo import ZoneInfo
 
 from typing import Optional, Dict, Any
 from .cache import get_cache
-from tradingagents.config.config_manager import config_manager
+from tradingagents.utils.config_sync import get_system_settings_sync, get_system_setting_sync
 from tradingagents.utils.market_cap_utils import extract_latest_market_caps_from_daily_quote, wan_to_yi
 
-from tradingagents.config.runtime_settings import get_float, get_timezone_name
+from tradingagents.utils.config_sync import get_float, get_timezone_name, use_app_cache_enabled
 # 导入日志模块
 from tradingagents.utils.logging_manager import get_logger
 logger = get_logger('agents')
@@ -31,7 +31,7 @@ class OptimizedChinaDataProvider:
 
     def __init__(self):
         self.cache = get_cache()
-        self.config = config_manager.load_settings()
+        self.config = get_system_settings_sync()
         self.last_api_call = 0
         self.min_api_interval = get_float("TA_CHINA_MIN_API_INTERVAL_SECONDS", "ta_china_min_api_interval_seconds", 0.5)
 
@@ -1100,11 +1100,10 @@ class OptimizedChinaDataProvider:
             try:
                 # 优先使用实时计算
                 from tradingagents.dataflows.realtime_metrics import get_latest_pe_pb
-                from tradingagents.config.database_manager import get_database_manager
+                from app.core.database import get_mongo_db_sync
 
-                db_manager = get_database_manager()
-                if db_manager.is_mongodb_available():
-                    client = db_manager.get_mongodb_client()
+                client = get_mongo_db_sync()
+                if client:
                     # 从symbol中提取股票代码
                     stock_code = latest_indicators.get('code') or latest_indicators.get('symbol', '').replace('.SZ', '').replace('.SH', '')
 
@@ -1314,12 +1313,11 @@ class OptimizedChinaDataProvider:
                 if stock_code:
                     logger.info(f"📊 [AKShare-PE计算-第1层] 尝试使用实时PE/PB计算: {stock_code}")
 
-                    from tradingagents.config.database_manager import get_database_manager
+                    from app.core.database import get_mongo_db_sync
                     from tradingagents.dataflows.realtime_metrics import get_latest_pe_pb
 
-                    db_manager = get_database_manager()
-                    if db_manager.is_mongodb_available():
-                        client = db_manager.get_mongodb_client()
+                    client = get_mongo_db_sync()
+                    if client:
 
                         # 获取实时PE/PB
                         realtime_metrics = get_latest_pe_pb(stock_code, client)
@@ -2170,7 +2168,7 @@ def _add_financial_cache_methods():
     def _cache_raw_financial_data(self, symbol: str, financial_data: dict, stock_info: dict):
         """将原始财务数据缓存到数据库"""
         try:
-            from tradingagents.config.runtime_settings import use_app_cache_enabled
+            from tradingagents.utils.config_sync import use_app_cache_enabled
             if not use_app_cache_enabled(False):
                 logger.debug(f"📊 [财务缓存] 应用缓存未启用，跳过缓存保存")
                 return
