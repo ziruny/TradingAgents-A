@@ -1,0 +1,85 @@
+// 前端 UI 重构 - 字体缩放系统
+
+// ============================================
+// 字体缩放模式
+// ============================================
+
+// 标准模式（100%）- 适合年轻用户
+[data-font-scale='standard'] {
+  --font-scale: 1.0;
+}
+
+// 舒适模式（125%）- 适合中年用户
+[data-font-scale='comfortable'] {
+  --font-scale: 1.25;
+}
+
+// 大字模式（150%）- 适合中老年用户
+[data-font-scale='large'] {
+  --font-scale: 1.5;
+}
+
+// ============================================
+// 应用字体缩放
+// ============================================
+body {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+// 标题字体缩放
+h1 {
+  font-size: calc(32px * var(--font-scale, 1));
+}
+
+h2 {
+  font-size: calc(24px * var(--font-scale, 1));
+}
+
+h3 {
+  font-size: calc(20px * var(--font-scale, 1));
+}
+
+h4 {
+  font-size: calc(18px * var(--font-scale, 1));
+}
+
+h5 {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+h6 {
+  font-size: calc(14px * var(--font-scale, 1));
+}
+
+// 小字体
+.text-xs {
+  font-size: calc(12px * var(--font-scale, 1));
+}
+
+.text-sm {
+  font-size: calc(14px * var(--font-scale, 1));
+}
+
+.text-base {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+.text-lg {
+  font-size: calc(18px * var(--font-scale, 1));
+}
+
+.text-xl {
+  font-size: calc(20px * var(--font-scale, 1));
+}
+
+.text-2xl {
+  font-size: calc(24px * var(--font-scale, 1));
+}
+
+.text-3xl {
+  font-size: calc(32px * var(--font-scale, 1));
+}
+
+.text-4xl {
+  font-size: calc(48px * var(--font-scale, 1));
+}

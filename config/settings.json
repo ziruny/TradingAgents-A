@@ -1,0 +1,130 @@
+{
+  "default_provider": "siliconflow",
+  "default_model": "qwen-turbo",
+  "data_dir": "/Users/khye/Documents/TradingAgents/data",
+  "cache_dir": "/Users/khye/Documents/TradingAgents/data/cache",
+  "results_dir": "./results",
+  "auto_create_dirs": true,
+  "openai_enabled": false,
+  "project_dir": "/Users/khye/project/AI/TradingAgents-CN/tradingagents",
+  "data_cache_dir": "/Users/khye/project/AI/TradingAgents-CN/tradingagents/dataflows/data_cache",
+  "llm_provider": "qwen",
+  "deep_think_llm": "Qwen/Qwen3-8B",
+  "quick_think_llm": "Qwen/Qwen3-8B",
+  "backend_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "max_debate_rounds": 1,
+  "max_risk_discuss_rounds": 1,
+  "max_recur_limit": 100,
+  "online_tools": true,
+  "online_news": true,
+  "realtime_data": false,
+  "memory_enabled": true,
+  "quick_api_key": "your-qwen-api-key",
+  "deep_api_key": "your-qwen-api-key",
+  "quick_interface_type": "openai",
+  "deep_interface_type": "openai",
+  "selected_analysts": [
+    "market",
+    "fundamentals"
+  ],
+  "debug": false,
+  "research_depth": "快速",
+  "quick_model_config": {
+    "provider": "qwen",
+    "max_tokens": 4000,
+    "temperature": 0.7,
+    "timeout": 180,
+    "retry_times": 3,
+    "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key": "your-qwen-api-key"
+  },
+  "deep_model_config": {
+    "provider": "qwen",
+    "max_tokens": 4000,
+    "temperature": 0.7,
+    "timeout": 180,
+    "retry_times": 3,
+    "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key": "your-qwen-api-key"
+  },
+  "max_concurrent_tasks": 3,
+  "default_analysis_timeout": 300,
+  "enable_cache": true,
+  "cache_ttl": 3600,
+  "log_level": "INFO",
+  "enable_monitoring": true,
+  "worker_heartbeat_interval_seconds": 30,
+  "queue_poll_interval_seconds": 1,
+  "queue_cleanup_interval_seconds": 60,
+  "sse_poll_timeout_seconds": 1,
+  "sse_heartbeat_interval_seconds": 10,
+  "sse_task_max_idle_seconds": 300,
+  "sse_batch_poll_interval_seconds": 2,
+  "sse_batch_max_idle_seconds": 600,
+  "ta_hk_min_request_interval_seconds": 2,
+  "ta_hk_timeout_seconds": 60,
+  "ta_hk_max_retries": 3,
+  "ta_hk_rate_limit_wait_seconds": 60,
+  "ta_hk_cache_ttl_seconds": 86400,
+  "ta_use_app_cache": false,
+  "ta_china_min_api_interval_seconds": 0.5,
+  "ta_us_min_api_interval_seconds": 1,
+  "ta_google_news_sleep_min_seconds": 2,
+  "ta_google_news_sleep_max_seconds": 6,
+  "app_timezone": "Asia/Shanghai",
+  "quick_analysis_model": "Qwen/Qwen3-8B",
+  "deep_analysis_model": "Qwen/Qwen3-8B",
+  "market_validation_rules": {
+    "a_shares": {
+      "pattern": "^\\d{6}$",
+      "hint": "6位数字，如 000001、600519",
+      "normalize": "zfill_6"
+    },
+    "us_stocks": {
+      "pattern": "^[A-Z]{1,5}$",
+      "hint": "1-5位字母，如 AAPL、TSLA",
+      "normalize": "upper"
+    },
+    "hk_stocks": {
+      "pattern": "^\\d{4,5}$",
+      "hint": "4-5位数字，如 0700、9988",
+      "normalize": "zfill_5"
+    },
+    "crypto": {
+      "pattern": "^[A-Z0-9]{1,20}(USDT|USD)$",
+      "hint": "如 BTCUSDT、ETHUSDT",
+      "normalize": "crypto_pair"
+    }
+  },
+  "default_scheduled_task_model": "mimo-v2.5",
+  "analysis_params": {
+    "quick_analysis": {
+      "enable_thinking": false,
+      "thinking_mode": "disabled",
+      "thinking_budget_tokens": 2048,
+      "thinking_effort": "medium",
+      "reasoning_effort": "medium"
+    },
+    "deep_analysis": {
+      "enable_thinking": true,
+      "thinking_mode": "adaptive",
+      "thinking_budget_tokens": 4096,
+      "thinking_effort": "high",
+      "reasoning_effort": "high"
+    },
+    "sentiment_analysis": {
+      "enable_thinking": false,
+      "thinking_mode": "disabled",
+      "thinking_budget_tokens": 2048,
+      "thinking_effort": "medium",
+      "reasoning_effort": "medium"
+    },
+    "technical_analysis": {
+      "enable_thinking": false,
+      "thinking_mode": "disabled",
+      "thinking_budget_tokens": 2048,
+      "thinking_effort": "medium",
+      "reasoning_effort": "medium"
+    }
+  }
+}

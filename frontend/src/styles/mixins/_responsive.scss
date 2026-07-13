@@ -1,0 +1,83 @@
+// 前端 UI 重构 - 响应式 Mixins
+
+// ============================================
+// 响应式断点
+// ============================================
+$breakpoint-mobile: 768px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1440px;
+
+// ============================================
+// 移动端（< 768px）
+// ============================================
+@mixin mobile {
+  @media (max-width: #{$breakpoint-mobile - 1px}) {
+    @content;
+  }
+}
+
+// ============================================
+// 平板（768px - 1023px）
+// ============================================
+@mixin tablet {
+  @media (min-width: $breakpoint-mobile) and (max-width: #{$breakpoint-tablet - 1px}) {
+    @content;
+  }
+}
+
+// ============================================
+// 桌面端（>= 1024px）
+// ============================================
+@mixin desktop {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+// ============================================
+// 大屏（>= 1440px）
+// ============================================
+@mixin large {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// ============================================
+// 移动端和平板（< 1024px）
+// ============================================
+@mixin mobile-tablet {
+  @media (max-width: #{$breakpoint-tablet - 1px}) {
+    @content;
+  }
+}
+
+// ============================================
+// 平板和桌面端（>= 768px）
+// ============================================
+@mixin tablet-desktop {
+  @media (min-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+// ============================================
+// 自定义断点
+// ============================================
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin respond-below($breakpoint) {
+  @media (max-width: #{$breakpoint - 1px}) {
+    @content;
+  }
+}
+
+@mixin respond-between($min, $max) {
+  @media (min-width: $min) and (max-width: #{$max - 1px}) {
+    @content;
+  }
+}

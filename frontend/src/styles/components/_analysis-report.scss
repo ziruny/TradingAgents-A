@@ -1,0 +1,158 @@
+// 分析报告通用样式
+// 用于技术分析、热点推送等页面的报告卡片
+
+@import '../variables/claymorphism';
+@import '../mixins/responsive';
+
+// ============================================
+// 1. 报告区块
+// ============================================
+
+.report-section {
+  margin-bottom: 32px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  @include mobile {
+    margin-bottom: 24px;
+  }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: $clay-text-primary-light;
+
+  html.dark & {
+    color: $clay-text-primary-dark;
+  }
+
+  @include mobile {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .el-icon {
+    font-size: 18px;
+    color: $clay-primary;
+  }
+}
+
+// ============================================
+// 2. 维度评分卡片
+// ============================================
+
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.dimension-card {
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: $clay-radius-lg;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  html.dark & {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &:hover {
+    border-color: rgba(74, 158, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: $clay-shadow-raised;
+  }
+
+  .dimension-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .dimension-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: $clay-text-primary-light;
+
+      html.dark & {
+        color: $clay-text-primary-dark;
+      }
+    }
+
+    .dimension-score {
+      font-size: 20px;
+      font-weight: 700;
+      color: $clay-primary;
+    }
+  }
+}
+
+// ============================================
+// 3. 理由卡片
+// ============================================
+
+.reasons-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.reason-card {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: $clay-radius-base;
+  border-left: 4px solid $clay-primary;
+  transition: all 0.3s ease;
+
+  html.dark & {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &:hover {
+    background: rgba(74, 158, 255, 0.05);
+    transform: translateX(4px);
+
+    html.dark & {
+      background: rgba(74, 158, 255, 0.08);
+    }
+  }
+
+  .reason-number {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $clay-primary;
+    color: white;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .reason-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.8;
+    color: $clay-text-secondary-light;
+
+    html.dark & {
+      color: $clay-text-secondary-dark;
+    }
+  }
+}

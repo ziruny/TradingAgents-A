@@ -1,0 +1,47 @@
+// 前端 UI 重构 - 动画系统
+
+// ============================================
+// 缓动函数
+// ============================================
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
+$ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+$ease-in-back: cubic-bezier(0.36, 0, 0.66, -0.56);
+
+// ============================================
+// 持续时间
+// ============================================
+$duration-fast: 150ms;
+$duration-base: 300ms;
+$duration-slow: 500ms;
+$duration-slower: 800ms;
+
+// ============================================
+// 延迟时间
+// ============================================
+$delay-none: 0ms;
+$delay-short: 100ms;
+$delay-base: 200ms;
+$delay-long: 300ms;
+
+// ============================================
+// 语义化动画时长
+// ============================================
+// 页面过渡
+$transition-page: $duration-base;
+
+// 模态框动画
+$transition-modal: $duration-base;
+
+// 下拉菜单动画
+$transition-dropdown: $duration-fast;
+
+// 按钮动画
+$transition-button: $duration-fast;
+
+// 悬停效果
+$transition-hover: $duration-fast;
+
+// 加载动画
+$transition-loading: $duration-slow;

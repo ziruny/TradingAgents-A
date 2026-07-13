@@ -1,0 +1,256 @@
+// Soft UI Evolution Mixins
+// Evolved Claymorphism — better contrast, accessibility-focused
+
+@import '../variables/claymorphism';
+
+// ============================================
+// 1. 基础效果
+// ============================================
+
+@mixin clay-base($radius: $clay-radius-base) {
+  border-radius: $radius;
+  transition: $clay-transition-base;
+}
+
+// ============================================
+// 2. 凸起效果（Soft UI Raised）
+// ============================================
+
+@mixin clay-raised($size: 'base', $radius: $clay-radius-base) {
+  @include clay-base($radius);
+  border: 1px solid $dark-border-color; // 后备边框，确保低质量屏幕可见
+
+  @if $size == 'sm' {
+    box-shadow: $clay-shadow-raised-sm;
+  } @else if $size == 'lg' {
+    box-shadow: $clay-shadow-raised-lg;
+  } @else {
+    box-shadow: $clay-shadow-raised;
+  }
+
+  // 亮色主题覆盖
+  [data-theme='light'] & {
+    border-color: $light-border-color;
+    @if $size == 'sm' {
+      box-shadow: $clay-shadow-raised-sm-light;
+    } @else if $size == 'lg' {
+      box-shadow: $clay-shadow-raised-lg-light;
+    } @else {
+      box-shadow: $clay-shadow-raised-light;
+    }
+  }
+
+  &:hover {
+    @if $size == 'sm' {
+      box-shadow: $clay-shadow-raised;
+    } @else if $size == 'lg' {
+      box-shadow: $clay-shadow-float;
+    } @else {
+      box-shadow: $clay-shadow-raised-lg;
+    }
+    transform: translateY(-1px);
+  }
+}
+
+// ============================================
+// 3. 凹陷效果（Soft UI Inset）
+// 向后兼容：支持旧版 clay-inset($size, $radius) 两参数调用
+// ============================================
+
+@mixin clay-inset($size_or_radius: $clay-radius-base, $radius: null) {
+  $actual-radius: $size_or_radius;
+  @if $radius != null {
+    $actual-radius: $radius;
+  }
+  @include clay-base($actual-radius);
+
+  box-shadow: $clay-shadow-inset;
+  background: rgba(0, 0, 0, 0.1);
+
+  [data-theme='light'] & {
+    box-shadow: $clay-shadow-inset-light;
+    background: rgba(0, 0, 0, 0.02);
+  }
+}
+
+// ============================================
+// 4. 卡片（Soft UI Card）
+// ============================================
+
+@mixin clay-card($padding: 20px, $radius: $clay-radius-lg) {
+  @include clay-raised('base', $radius);
+
+  padding: $padding;
+  background: $clay-bg-dark-card;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+
+  html.dark & {
+    background: $clay-bg-dark-card;
+  }
+
+  [data-theme='light'] & {
+    background: $clay-bg-light-card;
+    backdrop-filter: none;
+  }
+}
+
+// ============================================
+// 5. 按钮（Soft UI Button）
+// ============================================
+
+@mixin clay-button($radius: $clay-radius-base) {
+  @include clay-raised('sm', $radius);
+
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+
+  &:active {
+    @include clay-inset($radius);
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    &:hover { transform: none; }
+  }
+}
+
+// ============================================
+// 6. 输入框（Soft UI Input）
+// ============================================
+
+@mixin clay-input($radius: $clay-radius-base) {
+  @include clay-inset($radius);
+
+  padding: 10px 16px;
+  border: 1px solid $dark-border-color;
+  background: $dark-bg-secondary;
+
+  [data-theme='light'] & {
+    background: $light-card-bg;
+    border-color: $light-border-color;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $clay-accent;
+    box-shadow: $clay-shadow-inset, 0 0 0 2px rgba($clay-accent, 0.2);
+  }
+}
+
+// ============================================
+// 7. 容器（侧边栏、导航栏等）
+// ============================================
+
+@mixin clay-container($radius: $clay-radius-xl) {
+  @include clay-raised('lg', $radius);
+
+  background: $clay-bg-dark-elevated;
+
+  [data-theme='light'] & {
+    background: $clay-bg-light-elevated;
+  }
+}
+
+// ============================================
+// 8. 分隔线
+// ============================================
+
+@mixin clay-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    $dark-border-color 0%,
+    transparent 50%,
+    $dark-border-color 100%
+  );
+  border: none;
+  margin: 16px 0;
+
+  [data-theme='light'] & {
+    background: linear-gradient(
+      90deg,
+      $light-border-color 0%,
+      transparent 50%,
+      $light-border-color 100%
+    );
+  }
+}
+
+// ============================================
+// 9. 悬浮效果
+// ============================================
+
+@mixin clay-float($radius: $clay-radius-base) {
+  @include clay-base($radius);
+
+  box-shadow: $clay-shadow-float;
+  transform: translateY(-2px);
+
+  [data-theme='light'] & {
+    box-shadow: $clay-shadow-float-light;
+  }
+}
+
+// ============================================
+// 10. 图标按钮
+// ============================================
+
+@mixin clay-icon-button($size: 36px, $radius: $clay-radius-base) {
+  @include clay-raised('sm', $radius);
+
+  width: $size;
+  height: $size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $dark-border-color;
+  cursor: pointer;
+  background: transparent;
+
+  [data-theme='light'] & {
+    border-color: $light-border-color;
+  }
+
+  &:hover {
+    @include clay-float($radius);
+  }
+
+  &:active {
+    @include clay-inset($radius);
+    transform: translateY(1px);
+  }
+}
+
+// ============================================
+// 11. 交易决策徽章（Trading-Specific）
+// ============================================
+
+@mixin decision-badge($type: 'hold') {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: $radius-full;
+  font-family: $font-family-mono;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+
+  @if $type == 'buy' {
+    background: $buy-bg;
+    color: $buy;
+    border: 1px solid rgba($buy, 0.25);
+  } @else if $type == 'sell' {
+    background: $sell-bg;
+    color: $sell;
+    border: 1px solid rgba($sell, 0.25);
+  } @else {
+    background: $hold-bg;
+    color: $hold;
+    border: 1px solid rgba($hold, 0.25);
+  }
+}

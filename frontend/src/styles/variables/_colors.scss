@@ -1,0 +1,114 @@
+// TradingAgents-CN 设计系统 - 颜色体系
+// 金融投研平台专业配色
+
+// ============================================
+// 品牌主色调（深海军蓝 — 专业、信任）
+// ============================================
+$primary-start: #1E3A5F;
+$primary-end: #2A5A8E;
+$primary-gradient: linear-gradient(135deg, $primary-start, $primary-end);
+
+// ============================================
+// 强调色 / CTA（金融绿 — 买入信号、正向行动）
+// ============================================
+$accent: #22C55E;
+$accent-light: #4ADE80;
+$accent-dark: #16A34A;
+$accent-gradient: linear-gradient(135deg, $accent, $accent-light);
+
+// ============================================
+// 交易语义色（买入/卖出/持有）
+// ============================================
+$buy: #22C55E;
+$buy-light: #4ADE80;
+$buy-bg: rgba(34, 197, 94, 0.12);
+
+$sell: #EF4444;
+$sell-light: #F87171;
+$sell-bg: rgba(239, 68, 68, 0.12);
+
+$hold: #F59E0B;
+$hold-light: #FBBF24;
+$hold-bg: rgba(245, 158, 11, 0.12);
+
+// ============================================
+// 功能语义色
+// ============================================
+$success: #22C55E;
+$success-light: #4ADE80;
+$warning: #F97316;
+$warning-light: #FB923C;
+$danger: #EF4444;
+$danger-light: #F87171;
+$info: #3B82F6;
+$info-light: #60A5FA;
+
+// ============================================
+// 暗色主题（深海军蓝护眼模式）
+// ============================================
+// 背景色 — 深海军蓝系统
+$dark-bg-primary: #0B1120;
+$dark-bg-secondary: #111B2E;
+$dark-bg-tertiary: #182338;
+
+// 文字色 — 柔和白色系统
+$dark-text-primary: #F1F5F9;
+$dark-text-secondary: #94A3B8;
+$dark-text-tertiary: #64748B;
+
+// 边框色
+$dark-border-color: rgba(255, 255, 255, 0.08);
+$dark-border-color-strong: rgba(255, 255, 255, 0.14);
+
+// 卡片背景（玻璃效果）
+$dark-card-bg: rgba(17, 27, 46, 0.8);
+
+// ============================================
+// 亮色主题（清新模式）
+// ============================================
+// 背景色 — 温暖白色
+$light-bg-primary: #F8FAFC;
+$light-bg-secondary: #F1F5F9;
+$light-bg-tertiary: #E2E8F0;
+
+// 文字色 — 深灰蓝，避免纯黑
+$light-text-primary: #0F172A;
+$light-text-secondary: #475569;
+$light-text-tertiary: #94A3B8;
+
+// 边框色
+$light-border-color: rgba(0, 0, 0, 0.08);
+$light-border-color-strong: rgba(0, 0, 0, 0.14);
+
+// 卡片背景
+$light-card-bg: #FFFFFF;
+
+// ============================================
+// 高对比度模式（适老化）
+// ============================================
+$high-contrast-bg-dark: #000000;
+$high-contrast-bg-light: #FFFFFF;
+$high-contrast-text-dark: #FFFFFF;
+$high-contrast-text-light: #000000;
+$high-contrast-primary: #0066FF;
+$high-contrast-success: #00CC00;
+$high-contrast-warning: #FFAA00;
+$high-contrast-danger: #FF0000;
+
+// ============================================
+// 渐变色组合
+// ============================================
+$gradient-primary: linear-gradient(135deg, #1E3A5F 0%, #2A5A8E 100%);
+$gradient-accent: linear-gradient(135deg, #22C55E 0%, #4ADE80 100%);
+$gradient-buy: linear-gradient(135deg, #22C55E 0%, #4ADE80 100%);
+$gradient-sell: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+$gradient-warning: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+
+// 向后兼容别名
+$gradient-secondary: $gradient-accent;
+$gradient-success: $gradient-accent;
+$gradient-danger: $gradient-sell;
+
+// 背景渐变
+$gradient-dark-bg: linear-gradient(135deg, #0B1120 0%, #111B2E 100%);
+$gradient-light-bg: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);

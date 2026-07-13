@@ -1,0 +1,42 @@
+// TradingAgents-CN 阴影系统 — Soft UI Evolution
+
+// ============================================
+// 基础阴影层级（暗色默认）
+// ============================================
+$shadow-sm: 2px 2px 6px rgba(0, 0, 0, 0.4);
+$shadow-base: 4px 4px 12px rgba(0, 0, 0, 0.5);
+$shadow-lg: 6px 6px 20px rgba(0, 0, 0, 0.6);
+$shadow-xl: 8px 8px 28px rgba(0, 0, 0, 0.7);
+$shadow-2xl: 12px 12px 40px rgba(0, 0, 0, 0.8);
+
+// ============================================
+// 发光效果
+// ============================================
+$glow-primary: 0 0 20px rgba(30, 58, 95, 0.4);
+$glow-primary-strong: 0 0 30px rgba(30, 58, 95, 0.6);
+$glow-accent: 0 0 20px rgba(34, 197, 94, 0.4);
+$glow-accent-strong: 0 0 30px rgba(34, 197, 94, 0.6);
+
+// 向后兼容
+$glow-secondary: $glow-accent;
+$glow-secondary-strong: $glow-accent-strong;
+$glow-success: $glow-accent;
+$glow-warning: 0 0 20px rgba(249, 115, 22, 0.4);
+$glow-danger: 0 0 20px rgba(239, 68, 68, 0.4);
+
+// ============================================
+// 内阴影
+// ============================================
+$shadow-inner: inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+$shadow-inner-lg: inset 2px 2px 6px rgba(0, 0, 0, 0.5);
+
+// ============================================
+// 语义化阴影
+// ============================================
+$card-shadow: $shadow-base;
+$card-shadow-hover: $shadow-lg;
+$button-shadow: $shadow-sm;
+$button-shadow-hover: $shadow-base;
+$modal-shadow: $shadow-2xl;
+$dropdown-shadow: $shadow-lg;
+$navbar-shadow: $shadow-sm;

@@ -1,0 +1,36 @@
+// 前端 UI 重构 - 圆角系统
+
+// ============================================
+// 圆角变量
+// ============================================
+$radius-none: 0;
+$radius-sm: 4px;
+$radius-base: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-2xl: 20px;
+$radius-3xl: 24px;
+$radius-full: 9999px;
+
+// ============================================
+// 语义化圆角
+// ============================================
+// 按钮圆角
+$button-radius: $radius-lg;
+$button-radius-sm: $radius-base;
+$button-radius-lg: $radius-xl;
+
+// 卡片圆角
+$card-radius: $radius-xl;
+
+// 输入框圆角
+$input-radius: $radius-base;
+
+// 模态框圆角
+$modal-radius: $radius-xl;
+
+// 标签圆角
+$tag-radius: $radius-sm;
+
+// 头像圆角
+$avatar-radius: $radius-full;

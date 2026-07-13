@@ -1,0 +1,141 @@
+// Soft UI Evolution 设计令牌
+// Evolved Claymorphism — better contrast, accessibility-focused
+// 基于现有设计系统的升级
+
+@import './colors';
+@import './shadows';
+@import './border-radius';
+@import './animations';
+
+// ============================================
+// 1. Soft UI 阴影系统（演进版粘土拟态）
+// ============================================
+// 增强对比度，添加边框作为后备，确保低质量屏幕可用
+
+// 凸起效果 — 暗色主题
+$clay-shadow-raised-dark:
+  4px 4px 12px rgba(0, 0, 0, 0.5),
+  -2px -2px 6px rgba(255, 255, 255, 0.04);
+
+$clay-shadow-raised-sm-dark:
+  2px 2px 6px rgba(0, 0, 0, 0.4),
+  -1px -1px 3px rgba(255, 255, 255, 0.03);
+
+$clay-shadow-raised-lg-dark:
+  6px 6px 20px rgba(0, 0, 0, 0.6),
+  -3px -3px 8px rgba(255, 255, 255, 0.05);
+
+// 凸起效果 — 亮色主题
+$clay-shadow-raised-light:
+  4px 4px 12px rgba(0, 0, 0, 0.08),
+  -2px -2px 6px rgba(255, 255, 255, 0.9);
+
+$clay-shadow-raised-sm-light:
+  2px 2px 6px rgba(0, 0, 0, 0.06),
+  -1px -1px 3px rgba(255, 255, 255, 0.8);
+
+$clay-shadow-raised-lg-light:
+  6px 6px 20px rgba(0, 0, 0, 0.1),
+  -3px -3px 8px rgba(255, 255, 255, 0.9);
+
+// 凹陷效果
+$clay-shadow-inset-dark: inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+$clay-shadow-inset-light: inset 1px 1px 3px rgba(0, 0, 0, 0.06);
+
+// 悬浮效果
+$clay-shadow-float-dark:
+  8px 8px 28px rgba(0, 0, 0, 0.7),
+  -4px -4px 10px rgba(255, 255, 255, 0.06);
+
+$clay-shadow-float-light:
+  8px 8px 28px rgba(0, 0, 0, 0.12),
+  -4px -4px 10px rgba(255, 255, 255, 0.9);
+
+// ============================================
+// 向后兼容别名
+// ============================================
+$clay-shadow-raised: $clay-shadow-raised-dark;
+$clay-shadow-raised-sm: $clay-shadow-raised-sm-dark;
+$clay-shadow-raised-lg: $clay-shadow-raised-lg-dark;
+$clay-shadow-inset: $clay-shadow-inset-dark;
+$clay-shadow-inset-sm: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+$clay-shadow-float: $clay-shadow-float-dark;
+
+// ============================================
+// 2. 圆角系统
+// ============================================
+$clay-radius-sm: $radius-base;   // 8px
+$clay-radius-base: $radius-lg;    // 12px
+$clay-radius-lg: $radius-xl;      // 16px
+$clay-radius-xl: $radius-2xl;     // 20px
+$clay-radius-2xl: $radius-3xl;    // 24px
+
+// ============================================
+// 3. 配色别名（Soft UI Evolution）
+// ============================================
+
+// 亮色主题背景
+$clay-bg-light: $light-bg-secondary;
+$clay-bg-light-elevated: $light-card-bg;
+$clay-bg-light-card: $light-card-bg;
+
+// 暗色主题背景
+$clay-bg-dark: $dark-bg-primary;
+$clay-bg-dark-elevated: $dark-card-bg;
+$clay-bg-dark-card: $dark-card-bg;
+
+// 品牌色
+$clay-primary: $primary-start;
+$clay-primary-light: $primary-end;
+$clay-primary-dark: #152D4A;
+
+// 强调色
+$clay-accent: $accent;
+$clay-accent-light: $accent-light;
+$clay-accent-dark: $accent-dark;
+
+// 交易语义色
+$clay-buy: $buy;
+$clay-buy-light: $buy-light;
+$clay-sell: $sell;
+$clay-sell-light: $sell-light;
+$clay-hold: $hold;
+$clay-hold-light: $hold-light;
+
+// 功能语义色
+$clay-success: $success;
+$clay-success-light: $success-light;
+$clay-warning: $warning;
+$clay-warning-light: $warning-light;
+$clay-danger: $danger;
+$clay-danger-light: $danger-light;
+$clay-info: $info;
+$clay-info-light: $info-light;
+
+// ============================================
+// 4. 粘土文字颜色（使用现有颜色）
+// ============================================
+
+$clay-text-primary-light: $light-text-primary;
+$clay-text-secondary-light: $light-text-secondary;
+$clay-text-tertiary-light: $light-text-tertiary;
+
+$clay-text-primary-dark: $dark-text-primary;
+$clay-text-secondary-dark: $dark-text-secondary;
+$clay-text-tertiary-dark: $dark-text-tertiary;
+
+// ============================================
+// 5. 粘土过渡动画（使用现有动画）
+// ============================================
+
+$clay-transition-base: all $duration-base $ease-in-out;
+$clay-transition-fast: all $duration-fast $ease-in-out;
+$clay-transition-slow: all $duration-slow $ease-in-out;
+
+// ============================================
+// 6. 粘土模糊效果
+// ============================================
+
+$clay-blur-sm: blur(4px);
+$clay-blur-base: blur(8px);
+$clay-blur-lg: blur(12px);

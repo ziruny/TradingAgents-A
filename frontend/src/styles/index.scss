@@ -1,0 +1,425 @@
+// TradingAgents-CN 全局样式
+// Soft UI Evolution 设计系统
+
+// ============================================
+// Element Plus 菜单变量
+// ============================================
+:root {
+  --el-menu-base-level-padding: 20px;
+  --el-menu-level: 3;
+}
+
+.el-menu--inline .el-menu-item {
+  padding-left: 80px !important;
+}
+
+.sidebar-menu .el-menu--inline .el-menu-item {
+  padding-left: 80px !important;
+}
+
+// ============================================
+// 重置样式
+// ============================================
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+// ============================================
+// TradingAgents 设计令牌
+// ============================================
+:root {
+  // 布局
+  --ta-page-gap: 16px;
+  --ta-section-gap: 12px;
+  --ta-card-radius: 12px;
+  --ta-card-padding: 16px;
+  --ta-card-border: var(--el-border-color-lighter);
+  --ta-card-bg: var(--el-bg-color);
+  --ta-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --ta-header-padding-y: 12px;
+  --ta-header-padding-x: 16px;
+
+  // 移动端
+  --ta-page-gap-mobile: 12px;
+  --ta-section-gap-mobile: 10px;
+  --ta-card-padding-mobile: 14px;
+  --ta-header-padding-y-mobile: 10px;
+  --ta-header-padding-x-mobile: 14px;
+  --ta-control-height-mobile: 40px;
+  --ta-touch-target: 40px;
+
+  // 报告排版
+  --ta-report-font-size: 14px;
+  --ta-report-line-height: 1.8;
+  --ta-report-code-font: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ta-report-radius: 10px;
+  --ta-report-code-bg: color-mix(in srgb, var(--el-fill-color-light) 85%, transparent);
+  --ta-report-quote-bg: color-mix(in srgb, var(--el-fill-color-lighter) 80%, transparent);
+
+  // 字体
+  --font-heading: 'IBM Plex Sans', 'PingFang SC', sans-serif;
+  --font-body: 'IBM Plex Sans', 'PingFang SC', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Consolas', monospace;
+  --font-data: 'IBM Plex Mono', monospace;
+}
+
+html.dark {
+  --ta-card-border: var(--el-border-color-light);
+  --ta-card-bg: var(--el-bg-color);
+  --ta-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+// ============================================
+// 标题样式
+// ============================================
+h1, h2, h3, h4, h5, h6 {
+  color: var(--el-text-color-primary);
+  font-weight: 600;
+}
+
+h1 { font-size: 32px; }
+h2 { font-size: 28px; }
+h3 { font-size: 24px; }
+h4 { font-size: 20px; }
+h5 { font-size: 18px; }
+h6 { font-size: 16px; }
+
+.el-card__header {
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--el-text-color-primary);
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+// ============================================
+// 页面标题
+// ============================================
+.page-title,
+.section-title,
+.card-title {
+  color: var(--el-text-color-primary) !important;
+  font-weight: 600 !important;
+}
+
+.ta-container {
+  min-width: 0;
+}
+
+.ta-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ta-page-gap);
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .ta-page {
+    gap: var(--ta-page-gap-mobile);
+  }
+
+  .ta-section {
+    gap: var(--ta-section-gap-mobile);
+  }
+
+  .ta-page-header {
+    padding: var(--ta-header-padding-y-mobile) var(--ta-header-padding-x-mobile);
+  }
+
+  .ta-card {
+    padding: var(--ta-card-padding-mobile);
+  }
+}
+
+.ta-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--ta-header-padding-y) var(--ta-header-padding-x);
+  border: 1px solid var(--ta-card-border);
+  border-radius: var(--ta-card-radius);
+  background: var(--ta-card-bg);
+  box-shadow: var(--ta-card-shadow);
+  min-width: 0;
+}
+
+.ta-page-header--sticky {
+  position: sticky;
+  top: calc(60px + var(--ta-page-gap));
+  z-index: 50;
+  background: color-mix(in srgb, var(--ta-card-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+}
+
+.ta-page-header__left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ta-page-header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .ta-page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ta-page-header__right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.ta-page-title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--el-text-color-primary);
+  margin: 0;
+}
+
+.ta-page-subtitle {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--el-text-color-secondary);
+  margin: 0;
+}
+
+.ta-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ta-section-gap);
+  min-width: 0;
+}
+
+.ta-section-title {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+  margin: 0;
+}
+
+.ta-card {
+  border: 1px solid var(--ta-card-border);
+  border-radius: var(--ta-card-radius);
+  background: var(--ta-card-bg);
+  box-shadow: var(--ta-card-shadow);
+  padding: var(--ta-card-padding);
+  min-width: 0;
+}
+
+.ta-card--soft {
+  background: var(--el-fill-color-lighter);
+}
+
+.ta-report,
+.markdown-content {
+  font-size: var(--ta-report-font-size);
+  line-height: var(--ta-report-line-height);
+  color: var(--el-text-color-primary);
+  word-break: break-word;
+}
+
+.ta-report a,
+.markdown-content a {
+  color: var(--el-color-primary);
+  text-decoration: none;
+}
+
+.ta-report a:hover,
+.markdown-content a:hover {
+  text-decoration: underline;
+}
+
+.ta-report p,
+.markdown-content p {
+  margin: 0 0 12px 0;
+}
+
+.ta-report ul,
+.ta-report ol,
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0 0 12px 18px;
+  padding: 0;
+}
+
+.ta-report li,
+.markdown-content li {
+  margin: 6px 0;
+}
+
+.ta-report h1,
+.ta-report h2,
+.ta-report h3,
+.ta-report h4,
+.ta-report h5,
+.ta-report h6,
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6,
+.ta-report-heading {
+  scroll-margin-top: calc(60px + var(--ta-page-gap) + 80px);
+  margin: 18px 0 10px 0;
+  font-weight: 800;
+  color: var(--el-text-color-primary);
+}
+
+.ta-report h2,
+.markdown-content h2 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+
+.ta-report blockquote,
+.markdown-content blockquote {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--el-color-primary);
+  background: var(--ta-report-quote-bg);
+  border-radius: var(--ta-report-radius);
+  color: var(--el-text-color-regular);
+}
+
+.ta-report code,
+.markdown-content code {
+  font-family: var(--ta-report-code-font);
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--ta-report-code-bg);
+}
+
+.ta-report pre,
+.markdown-content pre {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: var(--ta-report-radius);
+  background: var(--ta-report-code-bg);
+  overflow: auto;
+}
+
+.ta-report pre code,
+.markdown-content pre code {
+  padding: 0;
+  background: transparent;
+  font-size: 12px;
+}
+
+.ta-report table,
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: var(--ta-report-radius);
+  border: 1px solid var(--el-border-color-lighter);
+}
+
+.ta-report th,
+.ta-report td,
+.markdown-content th,
+.markdown-content td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+
+.ta-report th,
+.markdown-content th {
+  background: color-mix(in srgb, var(--el-fill-color-light) 80%, transparent);
+  text-align: left;
+  font-weight: 700;
+}
+
+// 全局工具类
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 响应式工具类
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ta-hide-mobile {
+    display: none !important;
+  }
+
+  .ta-show-mobile {
+    display: initial !important;
+  }
+
+  .ta-stack-mobile {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .ta-full-mobile {
+    width: 100% !important;
+  }
+
+  .ta-touch-btn {
+    min-height: var(--ta-touch-target) !important;
+    min-width: var(--ta-touch-target) !important;
+  }
+
+  .ta-control-mobile .el-input__wrapper,
+  .ta-control-mobile .el-select__wrapper,
+  .ta-control-mobile .el-textarea__inner,
+  .ta-control-mobile .el-button {
+    min-height: var(--ta-control-height-mobile) !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .desktop-hidden {
+    display: none !important;
+  }
+}

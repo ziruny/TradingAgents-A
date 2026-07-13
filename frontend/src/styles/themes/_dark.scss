@@ -1,0 +1,119 @@
+// TradingAgents-CN 暗色主题 — Soft UI Evolution
+// 深海军蓝护眼模式
+
+[data-theme='dark'] {
+  // ============================================
+  // 背景色（深海军蓝渐变系统）
+  // ============================================
+  --bg-primary: #0B1120;
+  --bg-secondary: #111B2E;
+  --bg-tertiary: #182338;
+
+  // ============================================
+  // 文字色
+  // ============================================
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+
+  // ============================================
+  // 边框色
+  // ============================================
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-light: rgba(255, 255, 255, 0.04);
+  --border-color-strong: rgba(255, 255, 255, 0.14);
+
+  // ============================================
+  // 卡片背景（玻璃效果）
+  // ============================================
+  --card-bg: rgba(17, 27, 46, 0.8);
+  --card-backdrop: blur(12px);
+
+  // ============================================
+  // 品牌色
+  // ============================================
+  --color-primary: #1E3A5F;
+  --color-primary-light: #2A5A8E;
+  --color-primary-dark: #152D4A;
+
+  // 强调色
+  --color-accent: #22C55E;
+  --color-accent-light: #4ADE80;
+  --color-accent-dark: #16A34A;
+
+  // 向后兼容别名
+  --color-secondary: var(--color-accent);
+  --color-secondary-light: var(--color-accent-light);
+  --color-secondary-dark: var(--color-accent-dark);
+
+  // ============================================
+  // 交易语义色
+  // ============================================
+  --color-buy: #22C55E;
+  --color-buy-light: #4ADE80;
+  --color-buy-bg: rgba(34, 197, 94, 0.12);
+
+  --color-sell: #EF4444;
+  --color-sell-light: #F87171;
+  --color-sell-bg: rgba(239, 68, 68, 0.12);
+
+  --color-hold: #F59E0B;
+  --color-hold-light: #FBBF24;
+  --color-hold-bg: rgba(245, 158, 11, 0.12);
+
+  // ============================================
+  // 功能语义色
+  // ============================================
+  --color-success: #22C55E;
+  --color-success-light: #4ADE80;
+  --color-warning: #F97316;
+  --color-warning-light: #FB923C;
+  --color-danger: #EF4444;
+  --color-danger-light: #F87171;
+  --color-info: #3B82F6;
+  --color-info-light: #60A5FA;
+
+  // ============================================
+  // 渐变色
+  // ============================================
+  --gradient-primary: linear-gradient(135deg, #1E3A5F 0%, #2A5A8E 100%);
+  --gradient-accent: linear-gradient(135deg, #22C55E 0%, #4ADE80 100%);
+  --gradient-bg: linear-gradient(135deg, #0B1120 0%, #111B2E 100%);
+  // 向后兼容
+  --gradient-secondary: var(--gradient-accent);
+
+  // ============================================
+  // 阴影（Soft UI Evolution）
+  // ============================================
+  --shadow-sm: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-base: 4px 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 6px 6px 20px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 8px 8px 28px rgba(0, 0, 0, 0.7);
+
+  // ============================================
+  // 发光效果
+  // ============================================
+  --glow-primary: 0 0 20px rgba(30, 58, 95, 0.4);
+  --glow-accent: 0 0 20px rgba(34, 197, 94, 0.4);
+  --glow-secondary: var(--glow-accent);
+
+  // ============================================
+  // 输入框
+  // ============================================
+  --input-bg: #111B2E;
+  --input-border: rgba(255, 255, 255, 0.08);
+  --input-focus-border: var(--color-accent);
+
+  // ============================================
+  // 按钮
+  // ============================================
+  --button-bg: var(--bg-tertiary);
+  --button-hover-bg: rgba(24, 35, 56, 0.8);
+
+  // ============================================
+  // 滚动条
+  // ============================================
+  --scrollbar-track: var(--bg-secondary);
+  --scrollbar-thumb: var(--bg-tertiary);
+  --scrollbar-thumb-hover: rgba(24, 35, 56, 0.8);
+}

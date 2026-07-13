@@ -1,0 +1,237 @@
+// 前端 UI 重构 - 主样式文件
+// 整合所有设计系统样式
+
+// ============================================
+// 1. 设计令牌（Design Tokens）
+// ============================================
+@import './variables/index.scss';
+
+// ============================================
+// 2. 主题系统
+// ============================================
+@import './themes/index.scss';
+
+// ============================================
+// 3. 响应式 Mixins
+// ============================================
+@import './mixins/responsive';
+
+// ============================================
+// 4. 动画系统
+// ============================================
+@import './animations/index.scss';
+
+// ============================================
+// 4.5 组件样式（可复用的组件样式）
+// ============================================
+@import './components/analysis-report';
+
+// ============================================
+// 5. 全局重置样式
+// ============================================
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  transition: background-color $duration-base $ease-in-out,
+              color $duration-base $ease-in-out;
+}
+
+// ============================================
+// 6. 标题样式
+// ============================================
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  margin: 0;
+}
+
+h1 {
+  font-size: calc(#{$font-size-4xl} * var(--font-scale, 1));
+}
+
+h2 {
+  font-size: calc(#{$font-size-3xl} * var(--font-scale, 1));
+}
+
+h3 {
+  font-size: calc(#{$font-size-2xl} * var(--font-scale, 1));
+}
+
+h4 {
+  font-size: calc(#{$font-size-xl} * var(--font-scale, 1));
+}
+
+h5 {
+  font-size: calc(#{$font-size-lg} * var(--font-scale, 1));
+}
+
+h6 {
+  font-size: calc(#{$font-size-base} * var(--font-scale, 1));
+}
+
+// ============================================
+// 7. 链接样式
+// ============================================
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color $duration-fast $ease-in-out;
+  
+  &:hover {
+    color: var(--color-primary-light);
+    text-decoration: underline;
+  }
+}
+
+// ============================================
+// 8. 滚动条样式
+// ============================================
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: $radius-full;
+  
+  &:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+// ============================================
+// 9. 选中文本样式
+// ============================================
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+// ============================================
+// 10. 焦点样式（键盘导航）
+// ============================================
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+// ============================================
+// 11. 简化模式样式
+// ============================================
+.simplified-mode {
+  // 隐藏次要功能
+  .secondary-feature {
+    display: none;
+  }
+  
+  // 减少动画
+  * {
+    animation-duration: 0.1s !important;
+    transition-duration: 0.1s !important;
+  }
+  
+  // 增大按钮
+  button, .btn {
+    min-height: 48px;
+    min-width: 48px;
+    font-size: calc(#{$font-size-lg} * var(--font-scale, 1));
+  }
+  
+  // 增大间距
+  .card, .panel {
+    padding: $spacing-8;
+    margin-bottom: $spacing-6;
+  }
+  
+  // 简化导航
+  .navbar {
+    .advanced-menu {
+      display: none;
+    }
+  }
+}
+
+// ============================================
+// 12. 工具类
+// ============================================
+
+// 🔥 强制子菜单缩进（修复生产环境样式优先级问题）
+.sidebar-menu .el-menu--inline .el-menu-item {
+  padding-left: 80px !important;
+}
+
+// 文本对齐
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+// Flex 布局
+.flex { display: flex; }
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+// 间距工具类
+.mt-1 { margin-top: $spacing-1; }
+.mt-2 { margin-top: $spacing-2; }
+.mt-4 { margin-top: $spacing-4; }
+.mt-6 { margin-top: $spacing-6; }
+.mt-8 { margin-top: $spacing-8; }
+
+.mb-1 { margin-bottom: $spacing-1; }
+.mb-2 { margin-bottom: $spacing-2; }
+.mb-4 { margin-bottom: $spacing-4; }
+.mb-6 { margin-bottom: $spacing-6; }
+.mb-8 { margin-bottom: $spacing-8; }
+
+.p-1 { padding: $spacing-1; }
+.p-2 { padding: $spacing-2; }
+.p-4 { padding: $spacing-4; }
+.p-6 { padding: $spacing-6; }
+.p-8 { padding: $spacing-8; }
+
+// 响应式工具类
+@include mobile {
+  .mobile-hidden {
+    display: none !important;
+  }
+}
+
+@include desktop {
+  .desktop-hidden {
+    display: none !important;
+  }
+}
+
+// ============================================
+// 13. 保留原有的 TradingAgents 样式
+// ============================================
+@import './index.scss';

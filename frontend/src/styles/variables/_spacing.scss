@@ -1,0 +1,52 @@
+// 前端 UI 重构 - 间距系统
+// 基于 4px 基准的间距体系
+
+// ============================================
+// 基准间距（4px）
+// ============================================
+$spacing-0: 0;
+$spacing-1: 4px;
+$spacing-2: 8px;
+$spacing-3: 12px;
+$spacing-4: 16px;
+$spacing-5: 20px;
+$spacing-6: 24px;
+$spacing-7: 28px;
+$spacing-8: 32px;
+$spacing-9: 36px;
+$spacing-10: 40px;
+$spacing-12: 48px;
+$spacing-14: 56px;
+$spacing-16: 64px;
+$spacing-20: 80px;
+$spacing-24: 96px;
+
+// ============================================
+// 语义化间距
+// ============================================
+// 组件内部间距
+$padding-xs: $spacing-1;
+$padding-sm: $spacing-2;
+$padding-base: $spacing-4;
+$padding-lg: $spacing-6;
+$padding-xl: $spacing-8;
+
+// 组件外部间距
+$margin-xs: $spacing-1;
+$margin-sm: $spacing-2;
+$margin-base: $spacing-4;
+$margin-lg: $spacing-6;
+$margin-xl: $spacing-8;
+
+// 容器内边距
+$container-padding-mobile: $spacing-4;
+$container-padding-tablet: $spacing-6;
+$container-padding-desktop: $spacing-8;
+
+// 卡片间距
+$card-gap: $spacing-4;
+$card-padding: $spacing-6;
+
+// 表单间距
+$form-item-gap: $spacing-4;
+$form-label-gap: $spacing-2;

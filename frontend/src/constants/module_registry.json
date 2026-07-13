@@ -1,0 +1,80 @@
+{
+  "adminModules": [
+    {
+      "key": "rbac",
+      "title": "RBAC 管理",
+      "permissionManage": "admin.rbac.manage",
+      "description": "角色/权限/用户角色管理",
+      "settingsPath": "/settings/rbac"
+    },
+    {
+      "key": "subscription_plan",
+      "title": "套餐管理",
+      "permissionManage": "admin.subscription_plan.manage",
+      "description": "套餐模板管理"
+    },
+    {
+      "key": "subscription",
+      "title": "订阅管理",
+      "permissionManage": "admin.subscription.manage",
+      "description": "订阅开通/编辑/查看",
+      "settingsPath": "/settings/subscriptions"
+    },
+    {
+      "key": "user",
+      "title": "用户管理",
+      "permissionManage": "admin.user.manage",
+      "description": "用户账户管理",
+      "settingsPath": "/settings/users"
+    },
+    {
+      "key": "database",
+      "title": "数据库管理",
+      "permissionManage": "admin.database.manage",
+      "description": "数据库维护管理",
+      "settingsPath": "/settings/database"
+    },
+    {
+      "key": "logs",
+      "title": "日志管理",
+      "permissionManage": "admin.logs.view",
+      "description": "操作日志和系统日志查看",
+      "settingsPath": "/settings/logs"
+    },
+    {
+      "key": "sync",
+      "title": "数据同步管理",
+      "permissionManage": "admin.sync.manage",
+      "description": "多数据源同步管理",
+      "settingsPath": "/settings/sync"
+    },
+    {
+      "key": "scheduler",
+      "title": "定时任务管理",
+      "permissionManage": "admin.scheduler.manage",
+      "description": "定时任务调度管理",
+      "settingsPath": "/settings/scheduler"
+    },
+    {
+      "key": "config",
+      "title": "系统配置管理",
+      "permissionManage": "admin.config.manage",
+      "description": "系统配置与摘要",
+      "settingsPath": "/settings/config"
+    }
+  ],
+  "appPermissions": [
+    { "key": "dashboard", "code": "app.dashboard.access", "name": "仪表板访问", "description": "访问仪表板" },
+    { "key": "analysis", "code": "app.analysis.access", "name": "智能研判访问", "description": "访问智能研判（三维画像/研判任务/研判报告）" },
+    { "key": "research", "code": "app.research.access", "name": "智能投研访问", "description": "访问智能投研（概念搜索/投研任务/投研报告）" },
+    { "key": "stocks", "code": "app.stocks.access", "name": "股票数据访问", "description": "访问股票基础信息/行情/市场数据查询" },
+    { "key": "favorites", "code": "app.favorites.access", "name": "自选股访问", "description": "访问我的自选股" },
+    { "key": "hot_spot", "code": "app.hot_spot.access", "name": "热点捕捉访问", "description": "访问热点捕捉（行业热点/股票推荐/深度分析）" },
+    { "key": "paper", "code": "app.paper.access", "name": "模拟交易访问", "description": "访问模拟交易" },
+    { "key": "settings", "code": "app.settings.access", "name": "设置访问", "description": "访问设置页面" },
+    { "key": "settings_personal", "code": "app.settings.personal.access", "name": "个人设置访问", "description": "访问个人设置页面" },
+    { "key": "settings_config", "code": "app.settings.config.access", "name": "系统配置访问", "description": "访问系统配置页面" },
+    { "key": "settings_admin", "code": "app.settings.admin.access", "name": "系统管理访问", "description": "访问系统管理页面" },
+    { "key": "about", "code": "app.about.access", "name": "关于访问", "description": "访问关于页面" }
+  ]
+}

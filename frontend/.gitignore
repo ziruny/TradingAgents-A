@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+auto-imports.d.ts
+components.d.ts
+yarn.lock

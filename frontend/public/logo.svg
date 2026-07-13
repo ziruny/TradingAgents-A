@@ -1,0 +1,60 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义渐变色 -->
+  <defs>
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6eb5ff;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="secondaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#52c41a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#73d13d;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="combinedGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#5eb0e5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#52c41a;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 发光效果 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景圆形（可选，暗色主题下可见） -->
+  <circle cx="32" cy="32" r="30" fill="url(#combinedGradient)" opacity="0.1"/>
+  
+  <!-- 主图形：抽象的 T 字母 + 上升趋势线 -->
+  <!-- T 字母的横线 -->
+  <rect x="12" y="16" width="40" height="4" rx="2" fill="url(#primaryGradient)" filter="url(#glow)"/>
+  
+  <!-- T 字母的竖线（渐变从蓝到绿） -->
+  <rect x="30" y="16" width="4" height="32" rx="2" fill="url(#combinedGradient)" filter="url(#glow)"/>
+  
+  <!-- 上升趋势线（折线图） -->
+  <path 
+    d="M 14 44 L 22 38 L 30 40 L 38 32 L 46 28 L 50 24" 
+    stroke="url(#secondaryGradient)" 
+    stroke-width="3" 
+    stroke-linecap="round" 
+    stroke-linejoin="round" 
+    fill="none"
+    filter="url(#glow)"
+  />
+  
+  <!-- 趋势线上的点（数据点） -->
+  <circle cx="14" cy="44" r="2.5" fill="url(#primaryGradient)"/>
+  <circle cx="22" cy="38" r="2.5" fill="url(#primaryGradient)"/>
+  <circle cx="30" cy="40" r="2.5" fill="url(#combinedGradient)"/>
+  <circle cx="38" cy="32" r="2.5" fill="url(#secondaryGradient)"/>
+  <circle cx="46" cy="28" r="2.5" fill="url(#secondaryGradient)"/>
+  <circle cx="50" cy="24" r="3" fill="url(#secondaryGradient)" filter="url(#glow)"/>
+  
+  <!-- 装饰性元素：右上角的小圆点（科技感） -->
+  <circle cx="52" cy="12" r="2" fill="url(#primaryGradient)" opacity="0.6"/>
+  <circle cx="56" cy="16" r="1.5" fill="url(#secondaryGradient)" opacity="0.4"/>
+</svg>

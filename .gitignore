@@ -1,0 +1,132 @@
+# ==================== Python 环境和缓存 ====================
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+tradingagents.egg-info/
+
+# ==================== 环境变量文件（包含敏感API密钥）====================
+.env
+.env.local
+.env.docker
+.env.*.local
+
+# ==================== 前端 ====================
+frontend/dist/
+frontend/node_modules/
+frontend/.vite/
+frontend/.env*
+!frontend/.env.example
+frontend/.eslintrc-auto-import.json
+frontend/auto-imports.d.ts
+frontend/components.d.ts
+frontend/tsconfig.tsbuildinfo
+frontend/package-lock.json
+
+# ==================== 系统文件 ====================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.swp
+*.swo
+*~
+
+# ==================== 数据和缓存目录 ====================
+# 运行时数据缓存（不纳入版本控制）
+/data/
+/cache/
+/logs/
+/temp/
+dataflows/data_cache/
+tradingagents/dataflows/data_cache/
+eval_results/
+results/
+finnhub_data/
+enhanced_analysis_reports/
+
+# 股票数据缓存文件
+*_stock_data_*.txt
+*_stock_data_*.json
+*_stock_data_*.csv
+china_stocks/
+us_stocks/
+stock_cache/
+
+# ==================== 配置文件（包含个人设置）====================
+# JSON 配置文件（运行时生成，包含敏感信息）
+*.cache.json
+*_cache.json
+hk_stock_cache.json
+
+# ==================== IDE 和编辑器 ====================
+.vscode/
+.idea/
+.vscode/settings.json
+
+# ==================== AI 工具目录 ====================
+.agents/
+.trae/
+.augment/
+.claude/
+.kiro/
+.cursor/
+.windsurf/
+
+# ==================== 测试和覆盖率 ====================
+.coverage
+.pytest_cache/
+htmlcov/
+*.log
+*.log*
+
+# ==================== 构建产物 ====================
+/dist/
+/build/
+/release/
+
+# ==================== Node/TypeScript ====================
+node_modules/
+*.tsbuildinfo
+
+# ==================== 文档构建 ====================
+docs/_build/
+site/
+
+# ==================== 数据文件 ====================
+*.csv
+*.xlsx
+*.xls
+
+# ==================== 压缩文件 ====================
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.xz
+
+# ==================== 备份文件 ====================
+*.bak
+*.old
+*.backup
+data_backup_*/
+backups/
+
+# ==================== 临时文件 ====================
+*.tmp
+*.temp
+*.pid
+*.pid.lock
+
+# ==================== 安装和部署 ====================
+installers/
+*.msi
+*.msix
+*.exe
